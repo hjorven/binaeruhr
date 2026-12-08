@@ -1,5 +1,9 @@
-# binaeruhr
-## Binäruhr
+English | [Deutsch](README.de.md)
 
-Statische Binäruhr (BCD, eine Spalte pro Ziffer für HH:MM:SS). Läuft ohne Backend direkt auf GitHub Pages:
+# binaeruhr
+## Binary Clock
+
+A static binary clock (BCD, one column per digit for HH:MM:SS). Runs straight on GitHub Pages, no backend needed:
 https://hjorven.github.io/binaeruhr/
+
+The page is in English by default; switch to German under Options > Language.
