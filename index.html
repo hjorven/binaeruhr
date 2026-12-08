@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="de">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#fafaf9">
-<title>Binäruhr</title>
+<title>Binary Clock</title>
 <style>
   :root {
     --bg: #fafaf9; --ink: #1c1c1c; --off: #e7e5e4; --muted: #a8a29e; --panel: #ffffff; --line: #e7e5e4;
@@ -104,10 +104,10 @@
 </head>
 <body>
   <div class="bar">
-    <button class="icon" id="btnFull" aria-label="Vollbild" title="Vollbild">
+    <button class="icon" id="btnFull" aria-label="Full screen" title="Full screen" data-i18n-attr="aria-label,title:full">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>
     </button>
-    <button class="icon" id="btnOpts" aria-label="Optionen" title="Optionen" aria-expanded="false" aria-controls="panel">
+    <button class="icon" id="btnOpts" aria-label="Options" title="Options" data-i18n-attr="aria-label,title:options" aria-expanded="false" aria-controls="panel">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg>
     </button>
   </div>
@@ -119,33 +119,34 @@
   </main>
 
   <div class="scrim" id="scrim"></div>
-  <aside class="panel" id="panel" role="dialog" aria-label="Optionen" aria-hidden="true">
-    <h2>Optionen <button class="icon" id="btnClose" aria-label="Schließen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></h2>
+  <aside class="panel" id="panel" role="dialog" aria-label="Options" data-i18n-attr="aria-label:options" aria-hidden="true">
+    <h2><span data-i18n="options">Options</span> <button class="icon" id="btnClose" aria-label="Close" data-i18n-attr="aria-label:close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button></h2>
 
-    <h3>Zeit</h3>
-    <div class="opt">Format <div class="seg-ctl" data-key="hour12"><button data-val="false">24 h</button><button data-val="true">12 h</button></div></div>
-    <div class="opt">Sekunden <label class="switch"><input type="checkbox" data-key="seconds"><span></span></label></div>
+    <h3 data-i18n="time">Time</h3>
+    <div class="opt"><span data-i18n="format">Format</span> <div class="seg-ctl" data-key="hour12"><button data-val="false">24 h</button><button data-val="true">12 h</button></div></div>
+    <div class="opt"><span data-i18n="seconds">Seconds</span> <label class="switch"><input type="checkbox" data-key="seconds"><span></span></label></div>
 
-    <h3>Datum</h3>
-    <div class="opt">Datum anzeigen <label class="switch"><input type="checkbox" data-key="date"><span></span></label></div>
-    <div class="opt">Datum als Punkte <label class="switch"><input type="checkbox" data-key="dateDots"><span></span></label></div>
-    <div class="opt">Wochentag <label class="switch"><input type="checkbox" data-key="weekday"><span></span></label></div>
+    <h3 data-i18n="date">Date</h3>
+    <div class="opt"><span data-i18n="showDate">Show date</span> <label class="switch"><input type="checkbox" data-key="date"><span></span></label></div>
+    <div class="opt"><span data-i18n="dateDots">Date as dots</span> <label class="switch"><input type="checkbox" data-key="dateDots"><span></span></label></div>
+    <div class="opt"><span data-i18n="weekday">Day of the week</span> <label class="switch"><input type="checkbox" data-key="weekday"><span></span></label></div>
 
-    <h3>Darstellung</h3>
-    <div class="opt">Modus <div class="seg-ctl" data-key="mode"><button data-val="bcd">BCD</button><button data-val="bin">Binär</button></div></div>
-    <div class="opt">Zahlen anzeigen <label class="switch"><input type="checkbox" data-key="numbers"><span></span></label></div>
-    <div class="opt">Wertigkeiten <label class="switch"><input type="checkbox" data-key="weights"><span></span></label></div>
-    <div class="opt">Beschriftung <label class="switch"><input type="checkbox" data-key="labels"><span></span></label></div>
-    <div class="opt">Design <div class="seg-ctl" data-key="theme"><button data-val="auto">Auto</button><button data-val="light">Hell</button><button data-val="dark">Dunkel</button></div></div>
+    <h3 data-i18n="display">Display</h3>
+    <div class="opt"><span data-i18n="mode">Mode</span> <div class="seg-ctl" data-key="mode"><button data-val="bcd">BCD</button><button data-val="bin" data-i18n="binary">Binary</button></div></div>
+    <div class="opt"><span data-i18n="numbers">Show numbers</span> <label class="switch"><input type="checkbox" data-key="numbers"><span></span></label></div>
+    <div class="opt"><span data-i18n="weights">Place values</span> <label class="switch"><input type="checkbox" data-key="weights"><span></span></label></div>
+    <div class="opt"><span data-i18n="labels">Labels</span> <label class="switch"><input type="checkbox" data-key="labels"><span></span></label></div>
+    <div class="opt"><span data-i18n="theme">Theme</span> <div class="seg-ctl" data-key="theme"><button data-val="auto" data-i18n="auto">Auto</button><button data-val="light" data-i18n="light">Light</button><button data-val="dark" data-i18n="dark">Dark</button></div></div>
+    <div class="opt"><span data-i18n="language">Language</span> <div class="seg-ctl" data-key="lang"><button data-val="en">EN</button><button data-val="de">DE</button></div></div>
 
-    <p class="hint"><strong>BCD:</strong> jede Spalte ist eine Ziffer, Punkte von unten nach oben zählen 1, 2, 4, 8.<br>
-    <strong>Binär:</strong> jede Zeile ist eine ganze Zahl, Punkte von rechts nach links zählen 1, 2, 4, 8, 16, 32.<br>
-    Tasten: <strong>O</strong> Optionen, <strong>F</strong> Vollbild.</p>
+    <p class="hint" data-i18n-html="hint"><strong>BCD:</strong> each column is one digit; dots count 1, 2, 4, 8 from bottom to top.<br>
+    <strong>Binary:</strong> each row is a whole number; dots count 1, 2, 4, 8, 16, 32 from right to left.<br>
+    Keys: <strong>O</strong> options, <strong>F</strong> full screen.</p>
   </aside>
 
 <script>
 (() => {
-  const DEFAULTS = { hour12: false, seconds: true, date: false, dateDots: true, weekday: true, mode: 'bcd', numbers: true, weights: false, labels: false, theme: 'auto' };
+  const DEFAULTS = { hour12: false, seconds: true, date: false, dateDots: true, weekday: true, mode: 'bcd', numbers: true, weights: false, labels: false, theme: 'auto', lang: 'en' };
   const STORE = 'binaeruhr-optionen';
   let opts = { ...DEFAULTS };
   try { Object.assign(opts, JSON.parse(localStorage.getItem(STORE) || '{}')); } catch (e) {}
@@ -153,24 +154,58 @@
 
   const $ = id => document.getElementById(id);
   const timeEl = $('timeClock'), dateEl = $('dateClock'), readout = $('readout');
-  const WD = ['Sonntag', 'Montag', 'Dienstag', 'Mittwoch', 'Donnerstag', 'Freitag', 'Samstag'];
+  // Sprachen: Englisch ist Standard, Deutsch über Optionen > Sprache
+  const I18N = {
+    en: {
+      full: 'Full screen', options: 'Options', close: 'Close', time: 'Time', format: 'Format', seconds: 'Seconds',
+      date: 'Date', showDate: 'Show date', dateDots: 'Date as dots', weekday: 'Day of the week', display: 'Display',
+      mode: 'Mode', binary: 'Binary', numbers: 'Show numbers', weights: 'Place values', labels: 'Labels', theme: 'Theme',
+      auto: 'Auto', light: 'Light', dark: 'Dark', language: 'Language', title: 'Binary Clock',
+      hour: 'Hour', minute: 'Minute', second: 'Second', day: 'Day', month: 'Month', year: 'Year',
+      hint: '<strong>BCD:</strong> each column is one digit; dots count 1, 2, 4, 8 from bottom to top.<br>\n    <strong>Binary:</strong> each row is a whole number; dots count 1, 2, 4, 8, 16, 32 from right to left.<br>\n    Keys: <strong>O</strong> options, <strong>F</strong> full screen.',
+      weekdays: ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
+      dateFmt: (d, m, y) => `${d}/${m}/${y}`
+    },
+    de: {
+      full: 'Vollbild', options: 'Optionen', close: 'Schließen', time: 'Zeit', format: 'Format', seconds: 'Sekunden',
+      date: 'Datum', showDate: 'Datum anzeigen', dateDots: 'Datum als Punkte', weekday: 'Wochentag', display: 'Darstellung',
+      mode: 'Modus', binary: 'Binär', numbers: 'Zahlen anzeigen', weights: 'Wertigkeiten', labels: 'Beschriftung', theme: 'Design',
+      auto: 'Auto', light: 'Hell', dark: 'Dunkel', language: 'Sprache', title: 'Binäruhr',
+      hour: 'Stunde', minute: 'Minute', second: 'Sekunde', day: 'Tag', month: 'Monat', year: 'Jahr',
+      hint: '<strong>BCD:</strong> jede Spalte ist eine Ziffer, Punkte von unten nach oben zählen 1, 2, 4, 8.<br>\n    <strong>Binär:</strong> jede Zeile ist eine ganze Zahl, Punkte von rechts nach links zählen 1, 2, 4, 8, 16, 32.<br>\n    Tasten: <strong>O</strong> Optionen, <strong>F</strong> Vollbild.',
+      weekdays: ['Sonntag', 'Montag', 'Dienstag', 'Mittwoch', 'Donnerstag', 'Freitag', 'Samstag'],
+      dateFmt: (d, m, y) => `${d}.${m}.${y}`
+    }
+  };
+  // t(): fehlt ein Text in der gewählten Sprache, wird die andere genommen, nie der rohe Schlüssel
+  const t = key => { const l = I18N[opts.lang] ? opts.lang : 'en'; return I18N[l][key] ?? I18N.en[key] ?? I18N.de[key] ?? ''; };
+  function applyLang() {
+    document.documentElement.lang = I18N[opts.lang] ? opts.lang : 'en';
+    document.title = t('title');
+    document.querySelectorAll('[data-i18n]').forEach(e => { e.textContent = t(e.dataset.i18n); });
+    document.querySelectorAll('[data-i18n-html]').forEach(e => { e.innerHTML = t(e.dataset.i18nHtml); });
+    document.querySelectorAll('[data-i18n-attr]').forEach(e => {
+      const [attrs, key] = e.dataset.i18nAttr.split(':');
+      attrs.split(',').forEach(a => e.setAttribute(a, t(key)));
+    });
+  }
   let leds = { time: [], date: [] };
 
   // Segmente: Name, Kürzel, max. Bits für Zehner (BCD), Bits gesamt (Binär), Wertfunktion
   function segments(kind) {
     if (kind === 'time') {
       const s = [
-        { name: 'Stunde', short: 'H', tens: opts.hour12 ? 1 : 2, bits: opts.hour12 ? 4 : 5,
+        { name: t('hour'), short: 'H', tens: opts.hour12 ? 1 : 2, bits: opts.hour12 ? 4 : 5,
           get: d => opts.hour12 ? ((d.getHours() + 11) % 12) + 1 : d.getHours() },
-        { name: 'Minute', short: 'M', tens: 3, bits: 6, get: d => d.getMinutes() },
+        { name: t('minute'), short: 'M', tens: 3, bits: 6, get: d => d.getMinutes() },
       ];
-      if (opts.seconds) s.push({ name: 'Sekunde', short: 'S', tens: 3, bits: 6, get: d => d.getSeconds() });
+      if (opts.seconds) s.push({ name: t('second'), short: 'S', tens: 3, bits: 6, get: d => d.getSeconds() });
       return s;
     }
     return [
-      { name: 'Tag', short: 'T', tens: 2, bits: 5, get: d => d.getDate() },
-      { name: 'Monat', short: 'M', tens: 1, bits: 4, get: d => d.getMonth() + 1 },
-      { name: 'Jahr', short: 'J', tens: 4, bits: 7, get: d => d.getFullYear() % 100 },
+      { name: t('day'), short: 'T', tens: 2, bits: 5, get: d => d.getDate() },
+      { name: t('month'), short: 'M', tens: 1, bits: 4, get: d => d.getMonth() + 1 },
+      { name: t('year'), short: 'J', tens: 4, bits: 7, get: d => d.getFullYear() % 100 },
     ];
   }
 
@@ -227,6 +262,7 @@
   function render() {
     document.documentElement.dataset.theme = opts.theme === 'auto' ? '' : opts.theme;
     if (opts.theme === 'auto') delete document.documentElement.dataset.theme;
+    applyLang();
     const dark = opts.theme === 'dark' || (opts.theme === 'auto' && matchMedia('(prefers-color-scheme: dark)').matches);
     document.querySelector('meta[name="theme-color"]').content = dark ? '#111111' : '#fafaf9';
     leds.time = build(timeEl, 'time');
@@ -243,13 +279,13 @@
     const d = new Date();
     leds.time.forEach(x => x.update(x.s.get(d)));
     leds.date.forEach(x => x.update(x.s.get(d)));
-    const t = leds.time.map(x => p2(x.s.get(d))).join(' ') + (opts.hour12 ? (d.getHours() < 12 ? ' am' : ' pm') : '');
+    const tm = leds.time.map(x => p2(x.s.get(d))).join(' ') + (opts.hour12 ? (d.getHours() < 12 ? ' am' : ' pm') : '');
     const showNum = opts.numbers, showDateText = opts.date && (opts.numbers || !opts.dateDots);
-    let html = showNum ? t : '';
+    let html = showNum ? tm : '';
     if (showDateText || (opts.date && opts.weekday)) {
       const parts = [];
-      if (opts.weekday) parts.push(WD[d.getDay()]);
-      if (showDateText) parts.push(`${p2(d.getDate())}.${p2(d.getMonth() + 1)}.${d.getFullYear()}`);
+      if (opts.weekday) parts.push(t('weekdays')[d.getDay()]);
+      if (showDateText) parts.push(t('dateFmt')(p2(d.getDate()), p2(d.getMonth() + 1), d.getFullYear()));
       html += `<span class="date">${parts.join('  ')}</span>`;
     }
     readout.innerHTML = html;
